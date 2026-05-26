@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Terttulia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Manrope',sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#050816,
+#0b1026,
+#111827,
+#050816
+);
+
+overflow-x:hidden;
+color:white;
+}
+
+/* UNIQUE BACKGROUND */
+
+body::before{
+content:'';
+
+position:fixed;
+
+width:650px;
+height:650px;
+
+background:#06b6d4;
+
+filter:blur(240px);
+
+top:-250px;
+left:-200px;
+
+opacity:0.14;
+
+z-index:-1;
+}
+
+body::after{
+content:'';
+
+position:fixed;
+
+width:650px;
+height:650px;
+
+background:#7c3aed;
+
+filter:blur(240px);
+
+bottom:-250px;
+right:-200px;
+
+opacity:0.14;
+
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:22px;
+left:50%;
+transform:translateX(-50%);
+
+width:92%;
+
+padding:18px 40px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(18px);
+
+border-radius:100px;
+
+z-index:1000;
+}
+
+.logo{
+font-size:2rem;
+font-weight:800;
+
+background:
+linear-gradient(
+90deg,
+#67e8f9,
+#c084fc,
+#ffffff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.4s;
+}
+
+nav ul li a:hover{
+color:#67e8f9;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+
+padding:180px 6% 120px;
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:70px;
+align-items:center;
+}
+
+.hero-left h5{
+font-size:1rem;
+letter-spacing:8px;
+margin-bottom:22px;
+color:#67e8f9;
+}
+
+.hero-left h1{
+font-size:7rem;
+line-height:0.9;
+font-weight:800;
+
+margin-bottom:35px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#67e8f9,
+#c084fc
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-left p{
+font-size:1.08rem;
+line-height:2.1;
+color:#d1d5db;
+
+margin-bottom:45px;
+
+max-width:650px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 40px;
+
+border-radius:100px;
+
+font-weight:700;
+
+text-decoration:none;
+
+transition:0.4s;
+}
+
+.primary-btn{
+background:
+linear-gradient(
+90deg,
+#06b6d4,
+#7c3aed
+);
+
+color:white;
+
+box-shadow:
+0 20px 60px rgba(6,182,212,0.30);
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-8px);
+}
+
+/* UNIQUE CIRCULAR IMAGE LAYOUT */
+
+.hero-right{
+position:relative;
+height:700px;
+}
+
+.circle{
+position:absolute;
+
+overflow:hidden;
+
+border-radius:50%;
+
+border:6px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 20px 80px rgba(0,0,0,0.4);
+
+transition:0.5s;
+}
+
+.circle img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:1s;
+}
+
+.circle:hover img{
+transform:scale(1.12);
+}
+
+.circle:hover{
+transform:translateY(-10px);
+}
+
+.circle1{
+width:340px;
+height:340px;
+
+top:0;
+left:50px;
+}
+
+.circle2{
+width:220px;
+height:220px;
+
+right:20px;
+top:80px;
+}
+
+.circle3{
+width:260px;
+height:260px;
+
+left:0;
+bottom:70px;
+}
+
+.circle4{
+width:240px;
+height:240px;
+
+right:30px;
+bottom:20px;
+}
+
+/* SECTION */
+
+section{
+padding:120px 6%;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-bottom:90px;
+}
+
+.section-title h2{
+font-size:5rem;
+font-weight:800;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#67e8f9,
+#c084fc
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+margin-bottom:20px;
+}
+
+.section-title p{
+max-width:760px;
+margin:auto;
+
+line-height:2;
+color:#d1d5db;
+}
+
+/* TOTALLY DIFFERENT MENU STYLE */
+
+.menu-layout{
+display:flex;
+flex-direction:column;
+gap:80px;
+}
+
+.menu-section{
+display:grid;
+grid-template-columns:1fr 420px;
+gap:40px;
+align-items:center;
+}
+
+.menu-section.reverse{
+grid-template-columns:420px 1fr;
+}
+
+.menu-card{
+padding:45px;
+
+border-radius:45px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(18px);
+}
+
+.menu-card h3{
+font-size:2.8rem;
+font-weight:800;
+
+margin-bottom:35px;
+
+background:
+linear-gradient(
+90deg,
+#67e8f9,
+#c084fc
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px 30px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:14px 0;
+
+border-bottom:1px dashed rgba(255,255,255,0.08);
+}
+
+.item span{
+font-size:0.95rem;
+line-height:1.8;
+}
+
+.price{
+font-weight:800;
+color:#67e8f9;
+}
+
+.food-image{
+height:100%;
+min-height:460px;
+
+overflow:hidden;
+
+border-radius:45px;
+
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.food-image img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:1s;
+}
+
+.food-image:hover img{
+transform:scale(1.12);
+}
+
+/* CONTACT */
+
+.contact-box{
+padding:70px;
+
+border-radius:45px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(18px);
+
+text-align:center;
+}
+
+.contact-box h2{
+font-size:4rem;
+font-weight:800;
+
+margin-bottom:30px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#67e8f9,
+#c084fc
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.contact-box p{
+line-height:2;
+font-size:1.05rem;
+color:#d1d5db;
+
+margin-bottom:30px;
+}
+
+.call-btn{
+display:inline-block;
+
+padding:18px 42px;
+
+border-radius:100px;
+
+background:
+linear-gradient(
+90deg,
+#06b6d4,
+#7c3aed
+);
+
+color:white;
+
+font-weight:700;
+
+text-decoration:none;
+}
+
+footer{
+padding:40px;
+text-align:center;
+color:#d1d5db;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero-left{
+text-align:center;
+}
+
+.hero-left h1{
+font-size:4.5rem;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.hero-right{
+height:800px;
+}
+
+.menu-section,
+.menu-section.reverse{
+grid-template-columns:1fr;
+}
+
+.menu-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section-title h2,
+.contact-box h2{
+font-size:3rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+Terttulia
+</div>
+
+<ul>
+<li><a href="#home">HOME</a></li>
+<li><a href="#menu">MENU</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+
+</nav>
+
+<header class="hero" id="home">
+
+<div class="hero-left">
+
+<h5>PREMIUM EUROPEAN DINING</h5>
+
+<h1>
+Terttulia
+</h1>
+
+<p>
+A luxury dining destination serving handcrafted cocktails,
+signature European cuisine, gourmet desserts and elegant ambience in Mumbai.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn primary-btn">
+VIEW MENU
+</a>
+
+<a href="#contact" class="btn secondary-btn">
+VISIT US
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="circle circle1">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="circle circle2">
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="circle circle3">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="circle circle4">
+<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+</div>
+
+</header>
+
+<section id="menu">
+
+<div class="section-title">
+
+<h2>MENU EXPERIENCE</h2>
+
+<p>
+Luxury cocktails • Gourmet cuisine • Signature desserts • Fine dining
+</p>
+
+</div>
+
+<div class="menu-layout">
+
+<!-- COCKTAILS -->
+
+<div class="menu-section">
+
+<div class="menu-card">
+
+<h3>COCKTAILS</h3>
+
+<div class="menu-grid">
+
+<div class="item"><span>Classic Mojito</span><span class="price">₹695</span></div>
+<div class="item"><span>Martini</span><span class="price">₹725</span></div>
+<div class="item"><span>Whiskey Sour</span><span class="price">₹795</span></div>
+<div class="item"><span>Old Fashioned</span><span class="price">₹825</span></div>
+<div class="item"><span>Negroni</span><span class="price">₹845</span></div>
+<div class="item"><span>Cosmopolitan</span><span class="price">₹795</span></div>
+<div class="item"><span>Espresso Martini</span><span class="price">₹845</span></div>
+<div class="item"><span>Bloody Mary</span><span class="price">₹765</span></div>
+
+</div>
+
+</div>
+
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+</div>
+
+<!-- MAIN COURSE -->
+
+<div class="menu-section reverse">
+
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-card">
+
+<h3>MAIN COURSE</h3>
+
+<div class="menu-grid">
+
+<div class="item"><span>Grilled Chicken Steak</span><span class="price">₹895</span></div>
+<div class="item"><span>Roasted Lamb</span><span class="price">₹1195</span></div>
+<div class="item"><span>Herb Fish Fillet</span><span class="price">₹1045</span></div>
+<div class="item"><span>Pasta Alfredo</span><span class="price">₹695</span></div>
+<div class="item"><span>Risotto</span><span class="price">₹765</span></div>
+<div class="item"><span>Grilled Salmon</span><span class="price">₹1295</span></div>
+<div class="item"><span>BBQ Chicken Steak</span><span class="price">₹1095</span></div>
+<div class="item"><span>Wild Mushroom Pasta</span><span class="price">₹845</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESSERTS -->
+
+<div class="menu-section">
+
+<div class="menu-card">
+
+<h3>DESSERTS</h3>
+
+<div class="menu-grid">
+
+<div class="item"><span>Tiramisu</span><span class="price">₹425</span></div>
+<div class="item"><span>Chocolate Brownie</span><span class="price">₹395</span></div>
+<div class="item"><span>Cheesecake</span><span class="price">₹445</span></div>
+<div class="item"><span>Nutella Waffle</span><span class="price">₹465</span></div>
+<div class="item"><span>Chocolate Lava Cake</span><span class="price">₹445</span></div>
+<div class="item"><span>Blueberry Cheesecake</span><span class="price">₹495</span></div>
+<div class="item"><span>Chocolate Mousse</span><span class="price">₹385</span></div>
+<div class="item"><span>Ice Cream Sundae</span><span class="price">₹365</span></div>
+
+</div>
+
+</div>
+
+<div class="food-image">
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="contact-box">
+
+<h2>VISIT TERTTULIA</h2>
+
+<p>
+Ground Floor, The Kin Hotel,<br>
+Shivaji Park, Sea Face,<br>
+off Old Cadel Road,<br>
+Dadar West, Mumbai,<br>
+Maharashtra 400028
+</p>
+
+<p>
+PHONE: 08591971143
+</p>
+
+<a href="tel:08591971143" class="call-btn">
+CALL NOW
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Terttulia • Luxury European Dining Experience
+
+</footer>
+
+</body>
+
+</html>
